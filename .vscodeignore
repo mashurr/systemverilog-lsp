@@ -6,6 +6,7 @@
 !THIRD-PARTY-NOTICES.md
 !licenses/**
 !icon.png
+!language-configuration.json
 !dist/extension.js
 !bin/sv-lsp
 !bin/sv-lsp.exe
