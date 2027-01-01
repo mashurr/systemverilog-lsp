@@ -19,6 +19,7 @@ Faster and smaller:
 
 - Errors, go to definition and hover react within a few milliseconds while you type, also in large designs.
 - Much less memory, and most of it is given back while you are not editing.
+- Large designs use far less processor time while you type. Errors in other files appear after a short pause, or at once when you save.
 
 Fixed:
 
