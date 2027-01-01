@@ -58,7 +58,72 @@
     "commands": [
       {
         "command": "verilogLsp.restart",
-        "title": "SystemVerilog IntelliSense: Restart"
+        "title": "Restart",
+        "category": "SystemVerilog IntelliSense"
+      },
+      {
+        "command": "verilogLsp.findInstance",
+        "title": "Find Instance or Signal",
+        "category": "SystemVerilog IntelliSense",
+        "icon": "$(search)"
+      },
+      {
+        "command": "verilogLsp.selectInstance",
+        "title": "Select Instance",
+        "category": "SystemVerilog IntelliSense"
+      },
+      {
+        "command": "verilogLsp.refreshInstances",
+        "title": "Refresh Instances",
+        "category": "SystemVerilog IntelliSense",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "verilogLsp.showInstance",
+        "title": "Show Instance",
+        "category": "SystemVerilog IntelliSense"
+      },
+      {
+        "command": "verilogLsp.goToInstantiation",
+        "title": "Go to Instantiation",
+        "category": "SystemVerilog IntelliSense",
+        "icon": "$(go-to-file)"
+      },
+      {
+        "command": "verilogLsp.copyPath",
+        "title": "Copy Path",
+        "category": "SystemVerilog IntelliSense"
+      },
+      {
+        "command": "verilogLsp.expandMacros",
+        "title": "Expand Macros",
+        "category": "SystemVerilog IntelliSense"
+      },
+      {
+        "command": "verilogLsp.selectFileList",
+        "title": "Select File Lists",
+        "category": "SystemVerilog IntelliSense"
+      },
+      {
+        "command": "verilogLsp.selectTop",
+        "title": "Select Top Modules",
+        "category": "SystemVerilog IntelliSense"
+      },
+      {
+        "command": "verilogLsp.createConfiguration",
+        "title": "Create Configuration",
+        "category": "SystemVerilog IntelliSense"
+      },
+      {
+        "command": "verilogLsp.openWaveform",
+        "title": "Open Waveform",
+        "category": "SystemVerilog IntelliSense"
+      },
+      {
+        "command": "verilogLsp.addToWaveform",
+        "title": "Add to Waveform",
+        "category": "SystemVerilog IntelliSense",
+        "icon": "$(pulse)"
       }
     ],
     "semanticTokenScopes": [
@@ -132,12 +197,99 @@
           ]
         }
       }
-    ]
+    ],
+    "views": {
+      "explorer": [
+        {
+          "id": "verilogLsp.instances",
+          "name": "Instances",
+          "visibility": "collapsed",
+          "when": "verilogLsp.active"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "verilogLsp.instances",
+        "contents": "The instances of the design appear here once it has been analyzed."
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "verilogLsp.findInstance",
+          "when": "view == verilogLsp.instances",
+          "group": "navigation@1"
+        },
+        {
+          "command": "verilogLsp.refreshInstances",
+          "when": "view == verilogLsp.instances",
+          "group": "navigation@2"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "verilogLsp.goToInstantiation",
+          "when": "view == verilogLsp.instances && viewItem == instance",
+          "group": "inline"
+        },
+        {
+          "command": "verilogLsp.copyPath",
+          "when": "view == verilogLsp.instances",
+          "group": "1_copy"
+        },
+        {
+          "command": "verilogLsp.addToWaveform",
+          "when": "view == verilogLsp.instances && viewItem != parameter",
+          "group": "2_wave"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "verilogLsp.addToWaveform",
+          "when": "(editorLangId == systemverilog || editorLangId == verilog) && config.verilogLsp.waveformViewer",
+          "group": "z_verilog"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "verilogLsp.showInstance",
+          "when": "false"
+        },
+        {
+          "command": "verilogLsp.goToInstantiation",
+          "when": "false"
+        },
+        {
+          "command": "verilogLsp.copyPath",
+          "when": "false"
+        },
+        {
+          "command": "verilogLsp.expandMacros",
+          "when": "editorLangId == systemverilog || editorLangId == verilog"
+        },
+        {
+          "command": "verilogLsp.addToWaveform",
+          "when": "editorLangId == systemverilog || editorLangId == verilog"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "SystemVerilog IntelliSense",
+      "properties": {
+        "verilogLsp.waveformViewer": {
+          "type": "string",
+          "default": "surfer --wcp-initiate {port}",
+          "scope": "machine",
+          "description": "Command that starts a waveform viewer with support for the Waveform Control Protocol. {port} is replaced by the port that it has to connect to."
+        }
+      }
+    }
   },
   "scripts": {
     "vscode:prepublish": "npm run bundle",
     "bundle": "esbuild extension.js --bundle --platform=node --target=node20 --external:vscode --outfile=dist/extension.js --metafile=dist/meta.json",
-    "lint": "node --check extension.js"
+    "lint": "node --check extension.js && node --check hierarchy.js && node --check waveform.js"
   },
   "devDependencies": {
     "@vscode/vsce": "3.6.2",

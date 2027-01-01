@@ -2,6 +2,7 @@ const vscode = require('vscode');
 const path = require('node:path');
 const fs = require('node:fs');
 const { LanguageClient, ErrorAction, CloseAction } = require('vscode-languageclient/node');
+const { register } = require('./hierarchy');
 
 let client;
 let restarting;
@@ -19,6 +20,7 @@ async function activate(context) {
                 { scheme: 'file', language: 'systemverilog' },
             ],
             outputChannel: output,
+            initializationOptions: { selectInstance: true },
             synchronize: { fileEvents: watcher },
             errorHandler: {
                 error: () => ({ action: ErrorAction.Shutdown }),
@@ -49,6 +51,8 @@ async function activate(context) {
         })();
         return restarting;
     }));
+    register(context, client, output);
+    vscode.commands.executeCommand('setContext', 'verilogLsp.active', true);
     await start();
 }
 async function deactivate() {
