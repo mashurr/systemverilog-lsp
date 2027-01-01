@@ -25,6 +25,7 @@ Fixed:
 
 - Include files are found without any setup.
 - Files outside the chosen top module get errors and navigation too.
+- Errors in open files are no longer missing when other files of the project have many.
 - Changes to unrelated files, such as logs, no longer start a new analysis.
 - Fewer unnecessary warnings. Set `warnings = "all"` in `.svls.toml` to see all of them.
 
