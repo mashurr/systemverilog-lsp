@@ -60,7 +60,7 @@ SYNTHESIS = "1"
 
 ## Known Issues
 
-- Workspaces with more than 1,000 source files and no file list are analyzed one folder at a time. Add `files` or `filelists` for whole-design navigation.
+- Without a file list, only the open files and the files connected to them are analyzed, so the Instances view shows that part of the design. Add `files` or `filelists` to see all of it.
 - Names built by complex macros may have no definition or hover.
 - Rename does not change code that a condition leaves out.
 - Signature help is not available yet.

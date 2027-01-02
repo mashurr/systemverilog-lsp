@@ -18,6 +18,8 @@ New:
 Faster and smaller:
 
 - Errors, go to definition and hover react within a few milliseconds while you type, also in large designs.
+- A folder without a file list is ready much sooner: only the open files, what they use, and what uses them are analyzed. Search, references and rename still cover the whole folder, also above 1,000 files.
+- After opening a file, its errors and definitions are there before the rest of a large design is read.
 - Much less memory, and most of it is given back while you are not editing.
 - Large designs use far less processor time while you type. Errors in other files appear after a short pause, or at once when you save.
 
