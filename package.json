@@ -2,7 +2,7 @@
   "name": "systemverilog-lsp-simple",
   "displayName": "SystemVerilog IntelliSense",
   "description": "Verilog and SystemVerilog language support with live errors, go to definition, hover and completion",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "publisher": "mashurr",
   "icon": "icon.png",
   "keywords": [
